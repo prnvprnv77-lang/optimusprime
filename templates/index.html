@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple CRM</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <h1>Simple CRM</h1>
+
+  <h2>Add New Contact</h2>
+  <form action="{{ url_for('add_contact') }}" method="POST">
+    <input type="text" name="name" placeholder="Name" required />
+    <input type="email" name="email" placeholder="Email" />
+    <input type="text" name="phone" placeholder="Phone" />
+    <button type="submit">Add Contact</button>
+  </form>
+
+  <h2>Contacts</h2>
+
+  {% for contact in contacts %}
+  <div class="contact-card">
+    <h3>{{ contact.name }}</h3>
+    <p><b>Email:</b> {{ contact.email or "N/A" }}</p>
+    <p><b>Phone:</b> {{ contact.phone or "N/A" }}</p>
+
+    <h4>Interactions</h4>
+    <ul>
+      {% for interaction in contact.interactions %}
+      <li><b>{{ interaction.date or "Unknown Date" }}</b>: {{ interaction.notes or "No notes" }}</li>
+      {% else %}
+      <li>No interactions yet.</li>
+      {% endfor %}
+    </ul>
+
+    <form action="{{ url_for('add_interaction', contact_id=contact._id) }}" method="POST" class="inline-form">
+      <input type="date" name="interaction_date" required />
+      <input type="text" name="interaction_notes" placeholder="Interaction notes" required />
+      <button type="submit">Add Interaction</button>
+    </form>
+
+    <h4>Sales Leads</h4>
+    <ul>
+      {% for lead in contact.leads %}
+      <li><b>{{ lead.date or "Unknown Date" }}</b>: {{ lead.leadDetail or "No detail" }}</li>
+      {% else %}
+      <li>No leads recorded.</li>
+      {% endfor %}
+    </ul>
+
+    <form action="{{ url_for('add_lead', contact_id=contact._id) }}" method="POST" class="inline-form">
+      <input type="date" name="lead_date" required />
+      <input type="text" name="lead_detail" placeholder="Lead detail" required />
+      <button type="submit">Add Lead</button>
+    </form>
+
+    <form action="{{ url_for('delete_contact', contact_id=contact._id) }}" method="POST" onsubmit="return confirm('Delete this contact?');">
+      <button type="submit" class="delete-btn">Delete Contact</button>
+    </form>
+  </div>
+  {% endfor %}
+
+</body>
+</html>

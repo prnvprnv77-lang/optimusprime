@@ -1,0 +1,250 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+}
+
+body {
+  background: linear-gradient(135deg, #6b73ff 0%, #000dff 100%);
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  color: #fff;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+h2 {
+  color: #f5f5f7;
+  margin-bottom: 18px;
+  font-weight: 700;
+  border-bottom: 3px solid #ffd700;
+  padding-bottom: 8px;
+  font-size: 1.9rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+form {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  margin-bottom: 35px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="date"],
+form textarea {
+  width: 100%;
+  padding: 14px 18px;
+  margin: 10px 0 22px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="date"]:focus,
+form textarea:focus {
+  background: #fff;
+  outline: none;
+  color: #111;
+  box-shadow: 0 0 10px #ffd700;
+}
+
+form button {
+  background: #ffd700; 
+  color: #1a1a1a;
+  border: none;
+  padding: 14px 28px;
+  font-size: 1.2rem;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 12px rgba(255, 215, 0, 0.7);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form button:hover {
+  background: #ffc300;
+  box-shadow: 0 8px 20px rgba(255, 215, 0, 0.9);
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 30px 35px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  box-shadow: 0 12px 40px rgba(255, 215, 0, 0.8);
+}
+
+.contact-card h3 {
+  font-size: 2.1rem;
+  margin-bottom: 10px;
+  font-weight: 900;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+  color: #fff;
+}
+
+.contact-card p {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #f0e6a0;
+  text-shadow: 0 0 4px rgba(0,0,0,0.3);
+}
+
+.contact-card h4 {
+  margin-top: 20px;
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffd700;
+  border-bottom: 2px solid #ffd700;
+  padding-bottom: 4px;
+  text-shadow: 0 0 6px rgba(0,0,0,0.4);
+}
+
+.contact-card ul {
+  list-style: none;
+  padding-left: 0;
+  max-height: 140px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.contact-card ul li {
+  background: rgba(255, 215, 0, 0.15);
+  color: #222;
+  padding: 10px 16px;
+  margin-bottom: 9px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.5);
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.inline-form input[type="date"],
+.inline-form input[type="text"] {
+  flex: 1 1 180px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.inline-form input[type="date"]:focus,
+.inline-form input[type="text"]:focus {
+  background: #fff;
+  outline: none;
+  color: #111;
+  box-shadow: 0 0 10px #ffd700;
+}
+
+.inline-form button {
+  background: #9b59b6; 
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(155, 89, 182, 0.6);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.inline-form button:hover {
+  background: #8e44ad;
+  box-shadow: 0 8px 20px rgba(142, 68, 173, 0.9);
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 20px;
+  box-shadow: 0 6px 14px rgba(231, 76, 60, 0.6);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+  box-shadow: 0 8px 22px rgba(192, 57, 43, 0.9);
+}
+
+.contact-card ul::-webkit-scrollbar {
+  width: 7px;
+}
+
+.contact-card ul::-webkit-scrollbar-thumb {
+  background-color: #ffd700;
+  border-radius: 4px;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+}
+
+.contact-card ul::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 20px 15px;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .inline-form {
+    flex-direction: column;
+  }
+
+  .inline-form input,
+  .inline-form button {
+    width: 100%;
+  }
+}
